@@ -41,7 +41,8 @@ func init() {
 	rootCmd.AddCommand(uploadCmd)
 }
 
-func upload(cmd *cobra.Command, args []string) {
+// Entry for uploading.
+func upload(*cobra.Command, []string) {
 	err := godotenv.Load()
 	if err != nil {
 		log.Fatalf("Failed to load .env file, error: %v", err)
@@ -57,20 +58,12 @@ func upload(cmd *cobra.Command, args []string) {
 		log.Fatalf("Failed to create indexer client, error: %v", err)
 	}
 
+	// Parse dropped nodes.
+	droppedNodes := strings.Split(os.Getenv("DROPPED_NODES"), ";")
+
 	// Select nodes.
 	ctx := context.Background()
-	nodes, err := indexerClient.SelectNodes(ctx, 1, []string{
-		"http://34.83.53.209:5678",
-		"http://34.57.99.219:5678",
-		"http://34.55.197.204:5678",
-		"http://34.173.24.9:5678",
-		"http://34.19.125.196:5678",
-		"http://34.174.223.105:5678",
-		"http://34.102.76.235:5678",
-		"http://104.154.151.136:5678",
-		"http://35.236.80.213:5678",
-		"http://34.102.76.235:5678",
-	}, "max", true)
+	nodes, err := indexerClient.SelectNodes(ctx, 1, droppedNodes, "max", true)
 	if err != nil {
 		log.Fatalf("Failed to select nodes, error: %v", err)
 	}

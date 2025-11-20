@@ -38,7 +38,8 @@ func init() {
 	rootCmd.AddCommand(downloadCmd)
 }
 
-func download(cmd *cobra.Command, args []string) {
+// Entry for downloading.
+func download(*cobra.Command, []string) {
 	err := godotenv.Load()
 	if err != nil {
 		log.Fatalf("Failed to load .env file, error: %v", err)

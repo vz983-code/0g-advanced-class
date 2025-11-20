@@ -6,15 +6,20 @@ Build a `class-02` commandline tool with [0g-storage-client](https://github.com/
 
 ## Basic usage
 
-An exmample to to upload a file to the 0g storage network.
+Make sure you replace your `ADDRESSS` and `PRIVATE_KEY` in the [.env](./.env) file.
+
+### Upload
+An exmample to to upload a file to the 0g storage network as below.
 
 ```bash
 class-02 --file ./test
 ```
 
-An example to download a file from the 0g storage network,
+The command will output the `ROOTS` string in the end, please update the `ROOTS` field with it in the [.env](./.env) file for future downloading.
+
+### Download
+An example to download a file from the 0g storage network as below.
 
 ```bash
 class-02 --file ./test
 ```
-
